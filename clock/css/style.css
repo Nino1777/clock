@@ -1,0 +1,366 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+}
+
+body {
+    overflow-x: hidden;
+    background-color: #000;
+}
+
+.bg {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: space-between;
+    background-size: cover;
+    background-position: center;
+    transition: background-image 0.5s ease-in-out;
+    position: relative;
+}
+
+.box1 {
+    width: 60%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 60px 80px;
+}
+
+.p {
+    color: white;
+    width: 100%;
+    max-width: 600px;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.p.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.pdf {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.pdf p {
+    font-size: 18px;
+    line-height: 28px;
+}
+
+.d {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    margin-top: 5px;
+}
+
+.d:hover {
+    transform: rotate(180deg);
+}
+
+.saati {
+    color: white;
+    transition: transform 0.5s ease;
+}
+
+.saati.shifted {
+    transform: translateY(-80px);
+}
+
+.greeting {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.greeting p {
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+.greeting-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.saati h1 {
+    font-size: 120px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.saati h1 span {
+    font-size: 30px;
+    font-weight: 300;
+    margin-left: 15px;
+}
+
+.saati h2 {
+    font-size: 20px;
+    letter-spacing: 4px;
+    margin-top: 15px;
+}
+
+.box2 {
+    width: 40%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 60px 80px;
+    z-index: 2;
+}
+
+.more-btn {
+    z-index: 3;
+    width: 160px;
+    height: 56px;
+    display: flex;
+    padding: 0 10px 0 25px;
+    border-radius: 30px;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+.more-btn:hover {
+    transform: scale(1.03);
+}
+
+.mh {
+    font-weight: 700;
+    color: #303030;
+    letter-spacing: 3px;
+    font-size: 14px;
+}
+
+.isari {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #303030;
+    transition: background-color 0.3s ease;
+}
+
+.isar {
+    transition: transform 0.4s ease;
+}
+
+.isar.rotated {
+    transform: rotate(180deg);
+}
+
+.dmd {
+    width: 100%;
+    height: 50vh;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    transform: translateY(100%);
+    transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+    z-index: 1;
+}
+
+.dmd.active {
+    transform: translateY(0);
+}
+
+.dmd.night-theme {
+    background-color: rgba(0, 0, 0, 0.75);
+    color: white;
+}
+
+.dmd.night-theme .c1,
+.dmd.night-theme .c3,
+.dmd.night-theme .c5,
+.dmd.night-theme .c7 {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.dmd.night-theme .c2,
+.dmd.night-theme .c4,
+.dmd.night-theme .c6,
+.dmd.night-theme .c8 {
+    color: white;
+}
+
+.d1 {
+    width: 50%;
+    padding: 60px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.d1:first-child {
+    border-right: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.dmd.night-theme .d1:first-child {
+    border-right-color: rgba(255, 255, 255, 0.15);
+}
+.dmd {
+    width: 100%;
+    height: 50vh;
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                opacity 0.4s ease, 
+                visibility 0.4s ease;
+}
+
+.dmd.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+.c1, .c3, .c5, .c7 {
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: #555;
+    margin-top: 20px;
+}
+
+.c1:first-child, .c5:first-child {
+    margin-top: 0;
+}
+
+.c2, .c4, .c6, .c8 {
+    font-size: 48px;
+    color: #303030;
+    margin-top: 5px;
+}
+
+
+@media screen and (max-width: 1200px) {
+    .box1 {
+        padding: 40px 50px;
+    }
+    .box2 {
+        padding: 40px 50px;
+    }
+    .saati h1 {
+        font-size: 90px;
+    }
+    .d1 {
+        padding: 40px 50px;
+    }
+    .c2, .c4, .c6, .c8 {
+        font-size: 40px;
+    }
+    .more-btn {
+       margin-left: 70%;
+    }
+}
+
+@media screen and (max-width: 900px) {
+    .bg {
+        flex-direction: column;
+    }
+    .more-btn {
+        margin-left: 70%;
+    }
+    .box1 {
+        width: 100%;
+        height: auto;
+        padding: 40px 30px;
+    }
+    .box2 {
+        width: 100%;
+        justify-content: flex-start;
+        padding: 0 30px 40px 30px;
+    }
+    .saati {
+        margin-top: 40px;
+    }
+    .saati.shifted {
+        transform: translateY(-20px);
+    }
+    .saati h1 {
+        font-size: 75px;
+    }
+    .dmd {
+        height: auto;
+        flex-direction: column;
+        padding: 30px 0;
+    }
+    .d1 {
+        width: 100%;
+        padding: 20px 30px;
+    }
+    .d1:first-child {
+        border-right: none;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    }
+}
+
+@media screen and (max-width: 400px) {
+    .box1 {
+        padding: 30px 20px;
+    }
+    .box2 {
+        padding: 0 20px 30px 20px;
+    }
+    .pdf p {
+        font-size: 15px;
+        line-height: 22px;
+    }
+    .greeting p {
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+    .saati h1 {
+        font-size: 50px;
+    }
+    .saati h1 span {
+        font-size: 18px;
+        margin-left: 5px;
+    }
+    .saati h2 {
+        font-size: 15px;
+    }
+    .more-btn {
+        width: 140px;
+        height: 48px;
+        padding: 0 8px 0 18px;
+        margin-left: 70%;
+    }
+    .mh {
+        font-size: 12px;
+    }
+    .isari {
+        width: 32px;
+        height: 32px;
+    }
+    .d1 {
+        padding: 15px 20px;
+    }
+    .c1, .c3, .c5, .c7 {
+        font-size: 11px;
+    }
+    .c2, .c4, .c6, .c8 {
+        font-size: 28px;
+    }
+}
